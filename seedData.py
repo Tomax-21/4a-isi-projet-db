@@ -19,6 +19,7 @@ import hashlib
 import random
 from decimal import Decimal
 import bcrypt
+import database
 
 from sqlmodel import Session, SQLModel, create_engine, delete
 
@@ -28,7 +29,7 @@ from models import (  # noqa: E402
     Product, User, UserRole, utcnow,
 )
 
-DATABASE_URL = "sqlite:///./poleat.db"   # ex: "postgresql+psycopg://user:pwd@localhost/db"
+DATABASE_URL = database.DATABASE_URL   # ex: "postgresql+psycopg://user:pwd@localhost/db"
 
 # === Volumes par défaut ====================================================
 DEFAULTS = dict(
