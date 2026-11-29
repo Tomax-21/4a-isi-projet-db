@@ -33,11 +33,11 @@ DATABASE_URL = database.DATABASE_URL   # ex: "postgresql+psycopg://user:pwd@loca
 
 # === Volumes par défaut ====================================================
 DEFAULTS = dict(
-    users=1000,
-    products=200,
-    menus=40,
-    orders=20000,
-    closed_days=30,
+    users=20,
+    products=10,
+    menus=4,
+    orders=20,
+    closed_days=5,
 )
 BATCH = 2000          # taille des lots d'insertion
 DEFAULT_PASSWORD = "Password123!"   # mot de passe de tous les faux comptes
