@@ -19,12 +19,12 @@ import hashlib
 import random
 from decimal import Decimal
 import bcrypt
-import database
+from app.db import database
 
 from sqlmodel import Session, SQLModel, create_engine, delete
 
 # === À ADAPTER : chemin de tes modèles =====================================
-from models import (  # noqa: E402
+from app.db.models import (  # noqa: E402
     ClosedDay, Menu, MenuProduct, Order, OrderMenu, OrderProduct, OrderStatus,
     Product, User, UserRole, utcnow,
 )
