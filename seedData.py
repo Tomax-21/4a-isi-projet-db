@@ -19,24 +19,25 @@ import hashlib
 import random
 from decimal import Decimal
 import bcrypt
+from app.db import database
 
 from sqlmodel import Session, SQLModel, create_engine, delete
 
 # === À ADAPTER : chemin de tes modèles =====================================
-from models import (  # noqa: E402
+from app.db.models import (  # noqa: E402
     ClosedDay, Menu, MenuProduct, Order, OrderMenu, OrderProduct, OrderStatus,
     Product, User, UserRole, utcnow,
 )
 
-DATABASE_URL = "sqlite:///./poleat.db"   # ex: "postgresql+psycopg://user:pwd@localhost/db"
+DATABASE_URL = database.DATABASE_URL   # ex: "postgresql+psycopg://user:pwd@localhost/db"
 
 # === Volumes par défaut ====================================================
 DEFAULTS = dict(
-    users=1000,
-    products=200,
-    menus=40,
-    orders=20000,
-    closed_days=30,
+    users=20,
+    products=10,
+    menus=4,
+    orders=20,
+    closed_days=5,
 )
 BATCH = 2000          # taille des lots d'insertion
 DEFAULT_PASSWORD = "Password123!"   # mot de passe de tous les faux comptes
